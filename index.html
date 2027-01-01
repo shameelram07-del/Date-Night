@@ -63,6 +63,25 @@ section,footer{padding:clamp(56px,8vw,104px) max(5vw,18px)}
 #refl{position:absolute;top:64%;left:0;width:100%;height:13%;opacity:0}
 @media(min-width:900px){#set{left:71%;height:min(66%,620px);width:1210px}#sun,.glint{left:47%}#stars{mask-image:linear-gradient(90deg,transparent 46%,#000 58%)}}
 @media(max-width:899px){#moon{top:40%;left:74%}#sun{top:39%}#stars{mask-image:linear-gradient(#000 16%,transparent 22% 58%,#000 66%)}}
+.rail{display:flex;gap:14px;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;margin:24px calc(-1*max(5vw,18px)) 0;padding:6px max(5vw,18px);scroll-padding:0 max(5vw,18px)}
+.card{flex:1 0 min(80%,272px);scroll-snap-align:start;border-radius:26px;background:var(--c);color:var(--ink);padding:20px;display:flex;flex-direction:column;text-align:left;transition:transform .5s var(--ease);position:relative}
+.card:hover{transform:translateY(-6px)}
+.card svg{width:100%;height:176px;display:block}
+.card h3{font-size:31px;margin-top:12px}
+.lv{display:flex;justify-content:space-between;align-items:center;margin-top:12px}.card .lv h3{margin:0;font-size:29px}.card .lv span{display:flex;flex:none;gap:3px}.card .lv svg{width:17px;height:16px}#ename em{display:block}.card>b{margin-top:6px;font-size:18px;line-height:1.3}
+.claw{animation:claw 5s ease-in-out infinite}@keyframes claw{0%,100%{transform:translate(-26px,-8px)}35%{transform:translate(0,-8px)}50%,58%{transform:translate(0,8px)}75%{transform:translate(26px,-8px)}}
+.pop1{animation:pc 2.2s ease-out infinite}@keyframes pc{0%{transform:translateY(26px);opacity:0}25%{opacity:1}60%{transform:translateY(-26px)}100%{transform:translateY(20px);opacity:0}}
+.win{animation:win 6s ease-in-out infinite alternate}@keyframes win{0%,55%{opacity:1}70%,100%{opacity:.35}}
+.card p{margin:8px 0 16px;font-size:16px}
+.card dl{display:flex;gap:18px;margin:auto 0 16px}
+.card dt{font-size:13.5px}.card dd{margin:0;font-weight:700;white-space:nowrap}
+.pick{display:block;padding:0 18px;border-radius:99px;border:2px solid var(--ink);font-weight:700;min-height:48px;display:grid;place-items:center;transition:background .3s,color .3s}
+[aria-pressed=true] .pick{background:var(--ink);color:var(--cream)}
+.wob{transform-box:fill-box;transform-origin:50% 100%;animation:wob 3.2s ease-in-out infinite alternate}
+@keyframes wob{from{transform:rotate(-4deg)}to{transform:rotate(4deg)}}
+
+
+#levels{padding-block:clamp(56px,7vw,88px)}.pick{margin-top:auto}#pname em{display:block}
 /* claw game */
 #play{background:#ffc24d;color:var(--ink);color-scheme:light}
 #play .two{align-items:center}
@@ -151,25 +170,24 @@ section,footer{padding:clamp(56px,8vw,104px) max(5vw,18px)}
   </svg>
   <div class="top"><b id="hi">An invitation</b><span id="clock">11:00 am</span></div>
   <div class="cap" id="c1"><h1><span class="w" style="--k:1"><span>Spend</span></span> <span class="w" style="--k:2"><span>a Friday</span></span> <em><span class="w" style="--k:4"><span>with me?</span></span></em></h1><p>Friday 22 January, from 11 in the morning. I have a plan.</p></div>
-  <div class="cap" id="c2"><h2>Games, a walk, <em>something warm.</em></h2><p>You pick dinner. I owe you a hot chocolate if I lose.</p></div>
+  <div class="cap" id="c2"><h2>Three levels, <em>your choice.</em></h2><p>Easy, bigger or all out. You pick how we spend it.</p></div>
   <div class="cap" id="c3"><h2>Home by <em>half past ten.</em></h2><p>Or earlier. We stop whenever you like.</p></div>
  </div>
 </section>
 
-<section id="play"><div class="in two"><div><h2>First, <em>win a prize</em></h2><p class="lede">Practice for Timezone. Whatever you win, I have to honour it on the day.</p>
+<section id="play"><div class="in two"><div><h2>First, <em>win a prize</em></h2><p class="lede">A little practice. Whatever you win, I have to honour it on the day.</p>
  <button class="big" id="drop">Drop the claw</button><div id="result" aria-live="polite"><p id="say">Tap when the claw is over the one you want.</p></div></div>
  <svg id="machine" viewBox="0 0 360 430" role="img" aria-label="A claw machine with a bear, a hot chocolate, sushi, a heart and a star"></svg></div></section>
 
-<section id="plan"><div class="in two"><div><h2>Here's <em>the plan</em></h2><p class="lede">Easy, and with plenty of room to change our minds. If it rains, we skip the walk and stay somewhere warm.</p><svg id="art" viewBox="6 0 180 196" aria-hidden="true"></svg></div>
- <ol id="route"><li id="line" role="presentation"></li>
- <li><time>11:00 am</time><h3>Timezone</h3><p>One card between us. Loser of the last game buys the hot chocolates.</p></li>
- <li><time>1:30 pm</time><h3>Hot chocolate and a walk</h3><p>We get them to go and take the slow way round.</p></li>
- <li><time>6:00 pm</time><h3>Dinner, and you choose</h3><div class="chips" role="group" aria-label="Dinner"><button id="food0">Kebab</button><button id="food1">Sushi</button></div></li>
- <li><time>10:30 pm</time><h3>Home by now</h3><p>That's the latest. If you've had enough after the walk, that's a good day too.</p></li></ol></div></section>
+<section id="levels"><div class="in"><h2>Now pick <em>our level</em></h2><p class="lede">Three ways to spend the day. Choose whichever sounds most like you, and the plan changes to match.</p>
+ <div class="rail" id="rail" tabindex="0" role="group" aria-label="Date levels"></div></div></section>
+
+<section id="plan"><div class="in two"><div><h2 id="pname"></h2><p class="lede" id="plede"></p><svg id="art" viewBox="6 0 180 196" aria-hidden="true"></svg></div>
+ <ol id="route"><li id="line" role="presentation"></li></ol></div></section>
 
 <section id="answer"><svg id="lights" aria-hidden="true"></svg><svg class="land" id="hill" viewBox="0 0 1000 200" preserveAspectRatio="none" aria-hidden="true"></svg><div class="in"><h2 id="q">So, <em>are you in?</em></h2><p class="lede" id="sub">Any answer is fine.</p>
  <div id="ask"><button class="big" id="yes">Yes, I'm in</button><button class="soft" id="change">Yes, but a different day or time</button><button class="soft" id="no">Not this time</button></div>
- <div class="ticket" id="ticket" hidden><div id="when"><h3>Friday 22 January</h3><p>11:00 am, starting at Timezone<span id="days"></span></p><div id="won"></div><hr></div><p id="words"></p>
+ <div class="ticket" id="ticket" hidden><div id="when"><h3>Friday 22 January</h3><p><b id="lvl"></b>11:00 am, <span id="first"></span><span id="days"></span></p><div id="won"></div><hr></div><p id="words"></p>
  <div class="row"><button id="send">Send this reply</button><a id="cal" download="friday-22-january.ics">Add to calendar</a><button id="undo">Change answer</button></div></div></div><div id="hearts" aria-hidden="true"></div></section>
 </main>
 <a id="jump" href="#answer">Skip to your answer</a>
@@ -178,7 +196,6 @@ section,footer{padding:clamp(56px,8vw,104px) max(5vw,18px)}
 const $=i=>document.getElementById(i),still=matchMedia('(prefers-reduced-motion:reduce)').matches;
 const clamp=(x,a=0,b=1)=>Math.min(b,Math.max(a,x)),ramp=(p,a,b)=>clamp((p-a)/(b-a)),K='#0b2329';
 const t12=m=>{const h=Math.floor(m/60);return `${h%12||12}:${String(m%60).padStart(2,'0')} ${h<12?'am':'pm'}`};
-$('art').innerHTML=`<g fill="none" stroke="#fff6ea" stroke-width="7" stroke-linecap="round"><path class="steam" d="M78 70Q64 50 78 34T78 4"/><path class="steam" style="animation-delay:-1.4s" d="M112 70Q98 50 112 34T112 4"/></g><ellipse cx="96" cy="180" rx="84" ry="13" fill="#fff6ea"/><path d="M146 106Q184 102 177 130Q170 152 136 148" fill="none" stroke="#ff5a3c" stroke-width="12"/><path d="M40 92H152Q152 174 110 176H82Q40 174 40 92Z" fill="#ff5a3c"/><path d="M122 92H152Q152 174 110 176H100Q126 162 122 92Z" fill="#cf3b22"/><ellipse cx="96" cy="92" rx="56" ry="13" fill="#fff1dd"/><ellipse cx="96" cy="93" rx="48" ry="9" fill="#6d3a22"/><rect x="70" y="80" width="21" height="15" rx="5" fill="#fff6ea" transform="rotate(-9 80 88)"/><rect x="97" y="82" width="20" height="14" rx="5" fill="#ffd3c2" transform="rotate(8 107 89)"/>`;
 /* fixed drawings */
 const hx=i=>{const v=Math.sin(i*12.9898+4)*43758.5453;return (v-Math.floor(v))*984+8};
 $('refl').innerHTML=Array.from({length:30},(_,i)=>`<rect x="${hx(i)}" y="2" width="2.6" height="${24+i*23%60}" fill="#ffd06b" opacity="${.14+i%3*.1}"/>`).join('');
@@ -209,25 +226,49 @@ function scene(p){
  $('stage').classList.toggle('dark',p>.3);$('clock').textContent='Fri 22 Jan, '+t12(Math.round(hour(p)/5)*5);
 }
 
-let S={food:null,ans:null,won:null};
+let S={lv:0,opt:[null,null,null],ans:null,won:null};
 try{Object.assign(S,JSON.parse(localStorage.getItem('friday-22')||'{}'))}catch{}
+const CUP=`<g fill="none" stroke="#fff6ea" stroke-width="7" stroke-linecap="round"><path class="steam" d="M78 70Q64 50 78 34T78 4"/><path class="steam" style="animation-delay:-1.4s" d="M112 70Q98 50 112 34T112 4"/></g><ellipse cx="96" cy="180" rx="84" ry="13" fill="#fff6ea"/><path d="M146 106Q184 102 177 130Q170 152 136 148" fill="none" stroke="#ff5a3c" stroke-width="12"/><path d="M40 92H152Q152 174 110 176H82Q40 174 40 92Z" fill="#ff5a3c"/><path d="M122 92H152Q152 174 110 176H100Q126 162 122 92Z" fill="#cf3b22"/><ellipse cx="96" cy="92" rx="56" ry="13" fill="#fff1dd"/><ellipse cx="96" cy="93" rx="48" ry="9" fill="#6d3a22"/><rect x="70" y="80" width="21" height="15" rx="5" fill="#fff6ea" transform="rotate(-9 80 88)"/><rect x="97" y="82" width="20" height="14" rx="5" fill="#ffd3c2" transform="rotate(8 107 89)"/>`;
+/* opt: [question, [button, button], [what the reply says for each]] */
+const LEVELS=[
+ {level:'Beginner',name:'Timezone and a walk',c:'#ffc24d',why:'Games, hot chocolate and something good to eat.',first:'starting at Timezone',reply:'Beginner, please',
+  lede:'If it rains, we skip the walk and stay somewhere warm.',box:'6 0 180 196',big:CUP,
+  art:`<path d="M44 14H156Q164 14 164 22V190H36V22Q36 14 44 14Z" fill="#ff5a3c"/><path d="M140 14H156Q164 14 164 22V190H140Z" fill="#cf3b22"/><rect x="48" y="40" width="104" height="92" rx="6" fill="#15424c"/><rect x="52" y="20" width="96" height="14" rx="7" fill="#fff6e4"/>${[62,80,100,120,138].map((x,i)=>`<circle cx="${x}" cy="27" r="3.500" fill="${i%2?'#ff5a3c':'#0b2329'}"/>`).join('')}<circle cx="68" cy="118" r="14" fill="#9ad3c0"/><circle cx="128" cy="119" r="13" fill="#ffc24d"/><circle cx="86" cy="104" r="6" fill="#ff9f8a"/><circle cx="110" cy="104" r="6" fill="#ff9f8a"/><circle cx="98" cy="117" r="16" fill="#ff9f8a"/><circle cx="93" cy="114" r="2" fill="${K}"/><circle cx="103" cy="114" r="2" fill="${K}"/><path d="M94 121Q98 125 102 121" stroke="${K}" stroke-width="2" fill="none" stroke-linecap="round"/><g class="claw"><path d="M98 40V66" stroke="#fff6e4" stroke-width="4"/><path d="M98 64L84 76L90 88M98 64L112 76L106 88M98 64V80" fill="none" stroke="#fff6e4" stroke-width="4.500" stroke-linecap="round" stroke-linejoin="round"/></g><path d="M54 46H74L60 92H54Z" fill="#fff" opacity=".14"/><path d="M30 138H170V154H30Z" fill="#fff6e4"/><path d="M66 140V126" stroke="${K}" stroke-width="5"/><circle cx="66" cy="125" r="7" fill="#9ad3c0"/><ellipse cx="116" cy="143" rx="10" ry="4" fill="#ff5a3c"/><rect x="58" y="164" width="44" height="26" rx="4" fill="#15424c"/>`,
+  opt:['Dinner, and you choose',['Kebab','Sushi'],['A kebab for dinner.','Sushi for dinner.']],
+  stops:[['11:00 am','Timezone','One card between us. Loser of the last game buys the hot chocolates.'],['1:30 pm','Hot chocolate and a walk','We get them to go and take the slow way round.'],['6:00 pm',0],['10:30 pm','Home by now',"That's the latest. If you've had enough after the walk, that's a good day too."]]},
+ {level:'Intermediate',name:'Movies, dinner and the train home',c:'#ff9f8a',why:'A film, a long walk to talk about it, then dinner.',first:'starting at the movies',reply:'Intermediate, please',
+  lede:'If it rains, we swap the walk for a cafe.',
+  art:`<g class="wob"><path d="M58 88H142L130 188H70Z" fill="#fff6e4"/><path d="M74 88H90L92 188H82ZM108 88H124L118 188H106Z" fill="#ff5a3c"/><path d="M124 88H142L130 188H118Z" fill="#cf3b22" opacity=".55"/>${[[66,80,13],[84,70,15],[104,66,16],[122,72,14],[136,82,11],[94,84,13],[114,84,13],[76,90,10],[130,90,9]].map(([x,y,q])=>`<circle cx="${x}" cy="${y}" r="${q}" fill="#ffe3a0"/><circle cx="${x-3}" cy="${y-3}" r="${q*.45}" fill="#fff6e4"/>`).join('')}</g><circle class="pop1" cx="100" cy="46" r="8" fill="#ffe3a0"/><circle class="pop1" style="animation-delay:-1.1s" cx="126" cy="50" r="6" fill="#ffe3a0"/><g transform="rotate(-14 40 50)"><rect x="8" y="34" width="62" height="32" rx="4" fill="${K}"/><path d="M54 36V64" stroke="#ff9f8a" stroke-width="2" stroke-dasharray="3 4"/><path d="M31 42L34 48L41 49L36 53L37 60L31 56L25 60L26 53L21 49L28 48Z" fill="#ffc24d"/></g>`,
+  opt:['The movie, and who picks it',['You pick','Surprise me'],["I'm picking the movie.",'Surprise me with the movie.']],
+  stops:[['11:00 am',0],['1:15 pm','A long walk','One-line reviews first, then the shops and a coffee.'],['6:00 pm','Dinner',"I'll book it, so we walk straight in."],['9:45 pm','Train back home','Together, as far as we both go.'],['10:30 pm','Home by now',"That's the latest. Earlier is fine too."]]},
+ {level:'Advanced',name:'A nice hotel room and no rush',c:'#9fd0dc',why:'Good food, a film and nowhere to be. Only if you like the idea.',first:'starting at the hotel',reply:'Advanced, please',
+  lede:'No expectations, just a comfy place to hang out. Change your mind any time, even on the day, and we do one of the others.',
+  art:`<path d="M34 190V34Q34 26 42 26H158Q166 26 166 34V190Z" fill="#15424c"/><path d="M138 26H158Q166 26 166 34V190H138Z" fill="#0f343d"/><path d="M28 24H172V36H28Z" fill="#ff5a3c"/><path d="M72 6H128V24H72Z" fill="#fff6e4"/><text x="100" y="20" text-anchor="middle" font-family="DM Sans,sans-serif" font-weight="700" font-size="14" letter-spacing="1" fill="${K}">HOTEL</text>${[0,1,2].flatMap(y=>[0,1,2].map(x=>`<rect class="${(x+y)%2?'win':''}" style="animation-delay:-${x+y*1.3}s" x="${50+x*36}" y="${48+y*34}" width="24" height="24" rx="3" fill="${(x*2+y)%4===1?'#2f6a76':'#ffd06b'}"/>`)).join('')}<path d="M92 60Q88 52 82 60Z" fill="none"/><path d="M62 156H138L146 166H54Z" fill="#ff5a3c"/><rect x="82" y="166" width="36" height="24" fill="#ffd98f"/><path d="M100 166V190" stroke="#15424c" stroke-width="3"/><path d="M20 190H180" stroke="${K}" stroke-width="5" stroke-linecap="round"/><path d="M48 190V176M152 190V176" stroke="${K}" stroke-width="4"/><circle cx="48" cy="170" r="10" fill="#5fbf96"/><circle cx="152" cy="170" r="10" fill="#5fbf96"/>`,
+  opt:['Food, and how we do it',['Order in','Go out'],["Let's order in.","Let's go out for food."]],
+  stops:[['11:00 am','Check in','Snacks, a speaker and the good pillows.'],['6:00 pm',0],['7:15 pm','Chill','A film, or just talking.'],['10:30 pm','Head home',"That's the latest. We leave whenever you want to."]]}];
 /* prizes, each drawn about 0,0 and roughly 44 wide */
 const PRIZES=[
- ['One bear, won for you at Timezone','a bear','<circle cx="-14" cy="-18" r="7" fill="#e07f68"/><circle cx="14" cy="-18" r="7" fill="#e07f68"/><circle r="21" fill="#ff9f8a"/><ellipse cy="7" rx="9" ry="7" fill="#ffd3c2"/><circle cx="-7" cy="-4" r="2.600" fill="#0b2329"/><circle cx="7" cy="-4" r="2.600" fill="#0b2329"/><path d="M-4 7Q0 11 4 7" stroke="#0b2329" stroke-width="2.200" fill="none" stroke-linecap="round"/>'],
+ ['One bear, won for you','a bear','<circle cx="-14" cy="-18" r="7" fill="#e07f68"/><circle cx="14" cy="-18" r="7" fill="#e07f68"/><circle r="21" fill="#ff9f8a"/><ellipse cy="7" rx="9" ry="7" fill="#ffd3c2"/><circle cx="-7" cy="-4" r="2.600" fill="#0b2329"/><circle cx="7" cy="-4" r="2.600" fill="#0b2329"/><path d="M-4 7Q0 11 4 7" stroke="#0b2329" stroke-width="2.200" fill="none" stroke-linecap="round"/>'],
  ['One hot chocolate, even if you lose','a hot chocolate','<path d="M15-6Q27-7 25 3Q23 11 13 10" fill="none" stroke="#9ad3c0" stroke-width="5"/><path d="M-18-12H17Q17 19 4 20H-5Q-18 19-18-12Z" fill="#9ad3c0"/><ellipse cy="-12" rx="17.500" ry="5" fill="#6d3a22"/><rect x="-9" y="-18" width="9" height="7" rx="2" fill="#fff6ea"/><rect x="1" y="-17" width="8" height="6" rx="2" fill="#ffd3c2"/>'],
  ['The last piece at dinner','the last piece','<rect x="-21" y="2" width="42" height="17" rx="8" fill="#fff6ea"/><path d="M-23 3Q-20-15 0-15T23 3Q12 9 0 7T-23 3Z" fill="#ff7d5c"/><path d="M-13-10L-8 5M-1-14L4 6M11-12L15 4" stroke="#ffd3c2" stroke-width="2.600" stroke-linecap="round"/><rect x="-5" y="-15" width="10" height="35" rx="2" fill="#0f3b45"/>'],
  ['One honest compliment, on demand','a compliment','<path d="M0 20C-34-2-14-27 0-10C14-27 34-2 0 20Z" fill="#ff5a3c"/><path d="M-14-7Q-13-14-7-13" stroke="#ffd3c2" stroke-width="3.500" fill="none" stroke-linecap="round"/>'],
  ['You pick the music all the way home','control of the music','<path d="M0-22L6-8L22-7L10 4L14 20L0 11L-14 20L-10 4L-22-7L-6-8Z" fill="#ffc24d" stroke="#ffc24d" stroke-width="3" stroke-linejoin="round"/><circle cx="-5" cy="0" r="2.200" fill="#0b2329"/><circle cx="5" cy="0" r="2.200" fill="#0b2329"/>']];
 const icon=i=>`<svg viewBox="-28 -28 56 56" aria-hidden="true">${PRIZES[i][2]}</svg>`;
 /* a name can come from the link: add ?to=Name to the address */
-const to=(new URLSearchParams(location.search).get('to')||'').trim().slice(0,20);
+const to=(new URLSearchParams(location.search).get('to')||'Zafirah').trim().slice(0,20);
 if(to){$('hi').textContent=`For ${to}`;document.title=`For ${to}`}
-const FOOD=['A kebab','Sushi'];
-const reply=()=>({yes:`Yes, I'm in! Friday 22 January, 11 am at Timezone.${S.food===null?' You can pick dinner.':` ${FOOD[S.food]} for dinner, please.`}${S.won===null?'':` You owe me ${PRIZES[S.won][1]}, fair and square.`}`,
+if(!LEVELS[S.lv])S.lv=0;if(!Array.isArray(S.opt))S.opt=[null,null,null];if(S.food!=null)S.opt[0]=S.food;delete S.food;
+const reply=()=>({yes:`Yes, I'm in for Friday 22 January, 11 am! ${LEVELS[S.lv].reply}.${S.opt[S.lv]===null?'':' '+LEVELS[S.lv].opt[2][S.opt[S.lv]]}${S.won===null?'':` You owe me ${PRIZES[S.won][1]}, fair and square.`}`,
  change:"I'd like to, but could we pick a different day or time?",no:"Thanks for asking, but I can't make this one."})[S.ans];
 const HEAD={yes:["It's <em>a date</em>",'One last thing: send your reply so I know.'],change:['We can <em>move it</em>','Send this and we can find a time that suits you.'],no:['No worries <em>at all</em>','Thanks for reading this far.']};
 function draw(){
- [0,1].forEach(i=>$('food'+i).setAttribute('aria-pressed',S.food===i));
+ const L=LEVELS[S.lv];
+ document.querySelectorAll('.card').forEach((c,i)=>{c.setAttribute('aria-pressed',i===S.lv);c.querySelector('.pick').textContent=i===S.lv?'Picked':'Pick this one'});
+ $('pname').innerHTML=`${L.level}: <em>${L.name}</em>`;$('plede').textContent=L.lede;$('art').setAttribute('viewBox',L.box||'0 0 200 200');
+ if($('art').dataset.l!=S.lv){$('art').dataset.l=S.lv;$('art').innerHTML=L.big||L.art}
+ document.querySelectorAll('#route li:not(#line)').forEach(l=>l.remove());
+ $('route').insertAdjacentHTML('beforeend',L.stops.map(([t,h,p])=>`<li><time>${t}</time>`+(h?`<h3>${h}</h3><p>${p}</p>`:`<h3>${L.opt[0]}</h3><div class="chips" role="group" aria-label="${L.opt[0]}">${L.opt[1].map((o,i)=>`<button id="opt${i}" data-o="${i}" aria-pressed="${S.opt[S.lv]===i}">${o}</button>`).join('')}</div>`)+'</li>').join(''));
+ $('first').textContent=L.first;$('lvl').textContent=`${L.level}. `;
  const a=HEAD[S.ans];$('q').innerHTML=a?a[0]:'So, <em>are you in?</em>';$('sub').textContent=a?a[1]:'Any answer is fine.';
  $('ask').hidden=!!a;$('ticket').hidden=!a;$('when').hidden=$('cal').hidden=S.ans!=='yes';$('words').textContent=reply()||'';$('send').textContent='Send this reply';
  const n=Math.round((new Date(2027,0,22)-new Date().setHours(0,0,0,0))/864e5);$('days').textContent=n>1?`. ${n} days to go`:n===1?'. Tomorrow!':n===0?'. Today!':'';
@@ -272,11 +313,13 @@ const loop=t=>{if(!seen)return;step(Math.min(.05,(t-last)/1000));last=t;requestA
 const io=new IntersectionObserver(e=>{const v=e[0].isIntersecting;if(v&&!seen&&!still){seen=true;last=performance.now();requestAnimationFrame(loop)}else if(!v)seen=false});io.observe($('machine'));
 if(S.won!==null){const w=S.won;win(w);put(w,-90,-90)}
 $('yes').onclick=()=>answer('yes');$('change').onclick=()=>answer('change');$('no').onclick=()=>answer('no');$('undo').onclick=()=>{answer(null);$('yes').focus({preventScroll:true})};
-[0,1].forEach(i=>$('food'+i).onclick=()=>{S.food=S.food===i?null:i;draw()});
+$('rail').innerHTML=LEVELS.map((p,i)=>`<button class="card" id="lv${i}" style="--c:${p.c}"><svg viewBox="0 0 200 200" aria-hidden="true">${p.art}</svg><div class="lv"><h3>${p.level}</h3><span>${[0,1,2].map(h=>`<svg viewBox="0 0 24 22"><path d="M12 20C-6 9 5-3 12 5C19-3 30 9 12 20Z" fill="${h<=i?K:'none'}" stroke="${K}" stroke-width="2"/></svg>`).join('')}</span></div><b>${p.name}</b><p>${p.why}</p><span class="pick"></span></button>`).join('');
+LEVELS.forEach((_,i)=>$('lv'+i).onclick=()=>{S.lv=i;setCal();draw();frame()});
+$('route').onclick=e=>{const o=e.target.dataset.o;if(o===undefined)return;S.opt[S.lv]=S.opt[S.lv]===+o?null:+o;draw();frame();$('opt'+o).focus({preventScroll:true})};
 $('send').onclick=async()=>{const text=reply();
  if(navigator.share)try{await navigator.share({text});return}catch(e){if(e.name==='AbortError')return}
  try{await navigator.clipboard.writeText(text);$('send').textContent='Copied. Paste it to me'}catch{getSelection().selectAllChildren($('words'));$('send').textContent='Selected. Copy and send it'}};
-$('cal').href='data:text/calendar;charset=utf-8,'+encodeURIComponent(['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//Friday//EN','BEGIN:VEVENT','UID:friday-22-january-2027','DTSTAMP:20270101T000000Z','DTSTART:20270122T110000','DTEND:20270122T223000','SUMMARY:Our Friday','DESCRIPTION:11:00 Timezone\\n1:30 hot chocolate and a walk\\n6:00 dinner\\nHome by 10:30','END:VEVENT','END:VCALENDAR',''].join('\r\n'));
+const setCal=()=>$('cal').href='data:text/calendar;charset=utf-8,'+encodeURIComponent(['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//Friday//EN','BEGIN:VEVENT','UID:friday-22-january-2027','DTSTAMP:20270101T000000Z','DTSTART:20270122T110000','DTEND:20270122T223000','SUMMARY:Our Friday','DESCRIPTION:'+LEVELS[S.lv].stops.map(([t,h])=>`${t} ${h||LEVELS[S.lv].opt[0].split(',')[0]}`).join('\\n'),'END:VEVENT','END:VCALENDAR',''].join('\r\n'));
 let busy=false;
 function frame(){busy=false;const H=innerHeight,r=$('tonight').getBoundingClientRect();
  if(still)scene(.06);else if(r.bottom>0)scene(clamp(-r.top/(r.height-H)));
@@ -286,7 +329,7 @@ function frame(){busy=false;const H=innerHeight,r=$('tonight').getBoundingClient
 const tick=()=>{if(!busy){busy=true;requestAnimationFrame(frame)}};
 const lights=()=>{bulbs();$('lights').innerHTML=$('bulbs').innerHTML;$('lights').querySelectorAll('.lt').forEach(c=>c.style.fill='#ffdc94')};
 $('hill').innerHTML=`<path d="${$('far').getAttribute('d')}" fill="#15424c"/><path d="${$('near').getAttribute('d')}" fill="#0a2029"/>${$('wins').innerHTML}`;
-draw();lights();frame();addEventListener('scroll',tick,{passive:true});addEventListener('resize',()=>{lights();draw();tick()});
+setCal();draw();lights();frame();addEventListener('scroll',tick,{passive:true});addEventListener('resize',()=>{lights();draw();tick()});
 }
 </script>
 </body></html>

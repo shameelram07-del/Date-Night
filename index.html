@@ -304,7 +304,7 @@ const PRIZES=[
  ['You pick the music all the way home','control of the music','<path d="M0-22L6-8L22-7L10 4L14 20L0 11L-14 20L-10 4L-22-7L-6-8Z" fill="#ffc24d" stroke="#ffc24d" stroke-width="3" stroke-linejoin="round"/><circle cx="-5" cy="0" r="2.200" fill="#0b2329"/><circle cx="5" cy="0" r="2.200" fill="#0b2329"/>']];
 const icon=i=>`<svg viewBox="-28 -28 56 56" aria-hidden="true">${PRIZES[i][2]}</svg>`;
 /* a name can come from the link: add ?to=Name to the address */
-const to=(new URLSearchParams(location.search).get('to')||'Zafirah').trim().slice(0,20);
+const to=(new URLSearchParams(location.search).get('to')||'').trim().slice(0,20);
 if(to){$('hi').textContent=`For ${to}`;document.title=`For ${to}`}
 if(!S.chosen||!LEVELS[S.lv]){S.lv=null;S.chosen=false}if(!COLS[S.col])S.col=null;if(!Array.isArray(S.opt))S.opt=[null,null,null];if(S.food!=null)S.opt[0]=S.food;delete S.food;
 const reply=()=>({yes:`Yes, I'm in for Friday 22 January, 11 am! ${S.lv===null?'You pick the level.':`${LEVELS[S.lv].reply}.${S.opt[S.lv]===null?'':' '+LEVELS[S.lv].opt[2][S.opt[S.lv]]}${S.col===null?'':` I'm wearing ${COLS[S.col][0]}, so match me.`}`}${S.won===null?'':` You owe me ${PRIZES[S.won][1]}, fair and square.`}`,

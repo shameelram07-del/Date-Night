@@ -82,6 +82,20 @@ section,footer{padding:clamp(56px,8vw,104px) max(5vw,18px)}
 
 
 #levels{padding-block:clamp(56px,7vw,88px)}.pick{margin-top:auto}#pname em{display:block}
+/* wardrobe, hidden until a level is picked */
+#attire{background:#9ad3c0;color:var(--ink);color-scheme:light}
+#robe{display:block;width:100%;max-width:470px;max-height:78vh;margin:0 auto;--g:#ff5a3c}
+#attire dl{margin:16px 0 0;display:grid;gap:12px}#attire dt{font-weight:700}#attire dd{margin:0;max-width:44ch}
+.hang{transform-box:fill-box;transform-origin:50% 0;animation:hang 1.5s cubic-bezier(.3,1.5,.5,1) 1.3s both}
+@keyframes hang{0%{transform:rotate(-16deg)}35%{transform:rotate(11deg)}65%{transform:rotate(-6deg)}85%{transform:rotate(2deg)}100%{transform:none}}
+.door{transform-box:fill-box;animation:door 1.1s var(--ease) .7s both}.door.l{transform-origin:0 50%;transform:scaleX(.13)}.door.r{transform-origin:100% 50%;transform:scaleX(.13)}
+@keyframes door{from{transform:scaleX(1)}}
+.tint{fill:var(--g);transition:fill .5s}
+#cols{display:flex;flex-wrap:wrap;gap:10px;margin-top:10px}
+#cols button{width:50px;height:50px;border-radius:50%;background:var(--c);border:3px solid var(--ink);transition:transform .35s cubic-bezier(.3,1.6,.5,1)}
+#cols [aria-pressed=true]{transform:scale(.84);box-shadow:0 0 0 4px #9ad3c0,0 0 0 8px var(--ink)}
+#colsay{font-weight:700;margin-top:14px;min-height:1.5em}
+@media(max-width:760px){#attire{padding-top:28px}#robe{order:-1;max-height:46vh}#attire .two{gap:18px}}
 /* claw game */
 #play{background:#ffc24d;color:var(--ink);color-scheme:light}
 #play .two{align-items:center}
@@ -179,10 +193,15 @@ section,footer{padding:clamp(56px,8vw,104px) max(5vw,18px)}
  <button class="big" id="drop">Drop the claw</button><div id="result" aria-live="polite"><p id="say">Tap when the claw is over the one you want.</p></div></div>
  <svg id="machine" viewBox="0 0 360 430" role="img" aria-label="A claw machine with a bear, a hot chocolate, sushi, a heart and a star"></svg></div></section>
 
-<section id="levels"><div class="in"><h2>Now pick <em>our level</em></h2><p class="lede">Three ways to spend the day. Choose whichever sounds most like you, and the plan changes to match.</p>
+<section id="levels"><div class="in"><h2>Now pick <em>our level</em></h2><p class="lede">Three ways to spend the day. Tap the one that sounds most like you and see what opens up.</p>
  <div class="rail" id="rail" tabindex="0" role="group" aria-label="Date levels"></div></div></section>
 
-<section id="plan"><div class="in two"><div><h2 id="pname"></h2><p class="lede" id="plede"></p><svg id="art" viewBox="6 0 180 196" aria-hidden="true"></svg></div>
+<section id="attire" hidden><div class="in two"><div><h2>You found <em>the wardrobe</em></h2><p class="lede" id="vibe"></p>
+ <p style="font-weight:700;margin-top:24px">Pick a colour and I'll match it</p><div id="cols" role="group" aria-label="Colour to match"></div><p id="colsay" aria-live="polite"></p>
+ <dl><div><dt>You</dt><dd id="wyou"></dd></div><div><dt>Me</dt><dd id="wme"></dd></div><div><dt>Bring</dt><dd id="wbring"></dd></div></dl></div>
+ <svg id="robe" viewBox="0 0 440 470" role="img" aria-label="An open wardrobe with an outfit for this date"></svg></div></section>
+
+<section id="plan" hidden><div class="in two"><div><h2 id="pname"></h2><p class="lede" id="plede"></p><svg id="art" viewBox="6 0 180 196" aria-hidden="true"></svg></div>
  <ol id="route"><li id="line" role="presentation"></li></ol></div></section>
 
 <section id="answer"><svg id="lights" aria-hidden="true"></svg><svg class="land" id="hill" viewBox="0 0 1000 200" preserveAspectRatio="none" aria-hidden="true"></svg><div class="in"><h2 id="q">So, <em>are you in?</em></h2><p class="lede" id="sub">Any answer is fine.</p>
@@ -226,7 +245,7 @@ function scene(p){
  $('stage').classList.toggle('dark',p>.3);$('clock').textContent='Fri 22 Jan, '+t12(Math.round(hour(p)/5)*5);
 }
 
-let S={lv:0,opt:[null,null,null],ans:null,won:null};
+let S={lv:null,chosen:false,col:null,opt:[null,null,null],ans:null,won:null};
 try{Object.assign(S,JSON.parse(localStorage.getItem('friday-22')||'{}'))}catch{}
 const CUP=`<g fill="none" stroke="#fff6ea" stroke-width="7" stroke-linecap="round"><path class="steam" d="M78 70Q64 50 78 34T78 4"/><path class="steam" style="animation-delay:-1.4s" d="M112 70Q98 50 112 34T112 4"/></g><ellipse cx="96" cy="180" rx="84" ry="13" fill="#fff6ea"/><path d="M146 106Q184 102 177 130Q170 152 136 148" fill="none" stroke="#ff5a3c" stroke-width="12"/><path d="M40 92H152Q152 174 110 176H82Q40 174 40 92Z" fill="#ff5a3c"/><path d="M122 92H152Q152 174 110 176H100Q126 162 122 92Z" fill="#cf3b22"/><ellipse cx="96" cy="92" rx="56" ry="13" fill="#fff1dd"/><ellipse cx="96" cy="93" rx="48" ry="9" fill="#6d3a22"/><rect x="70" y="80" width="21" height="15" rx="5" fill="#fff6ea" transform="rotate(-9 80 88)"/><rect x="97" y="82" width="20" height="14" rx="5" fill="#ffd3c2" transform="rotate(8 107 89)"/>`;
 /* opt: [question, [button, button], [what the reply says for each]] */
@@ -246,6 +265,33 @@ const LEVELS=[
   art:`<path d="M34 190V34Q34 26 42 26H158Q166 26 166 34V190Z" fill="#15424c"/><path d="M138 26H158Q166 26 166 34V190H138Z" fill="#0f343d"/><path d="M28 24H172V36H28Z" fill="#ff5a3c"/><path d="M72 6H128V24H72Z" fill="#fff6e4"/><text x="100" y="20" text-anchor="middle" font-family="DM Sans,sans-serif" font-weight="700" font-size="14" letter-spacing="1" fill="${K}">HOTEL</text>${[0,1,2].flatMap(y=>[0,1,2].map(x=>`<rect class="${(x+y)%2?'win':''}" style="animation-delay:-${x+y*1.3}s" x="${50+x*36}" y="${48+y*34}" width="24" height="24" rx="3" fill="${(x*2+y)%4===1?'#2f6a76':'#ffd06b'}"/>`)).join('')}<path d="M92 60Q88 52 82 60Z" fill="none"/><path d="M62 156H138L146 166H54Z" fill="#ff5a3c"/><rect x="82" y="166" width="36" height="24" fill="#ffd98f"/><path d="M100 166V190" stroke="#15424c" stroke-width="3"/><path d="M20 190H180" stroke="${K}" stroke-width="5" stroke-linecap="round"/><path d="M48 190V176M152 190V176" stroke="${K}" stroke-width="4"/><circle cx="48" cy="170" r="10" fill="#5fbf96"/><circle cx="152" cy="170" r="10" fill="#5fbf96"/>`,
   opt:['Food, and how we do it',['Order in','Go out'],["Let's order in.","Let's go out for food."]],
   stops:[['11:00 am','Check in','Snacks, a speaker and the good pillows.'],['6:00 pm',0],['7:15 pm','Chill','A film, or just talking.'],['10:30 pm','Head home',"That's the latest. We leave whenever you want to."]]}];
+/* wardrobe: garments hang from 0,0. class tint takes the colour she picks */
+const COLS=[['red','#ff5a3c'],['green','#2c8a63'],['navy','#2b4a7d'],['cream','#fff1dd'],['black','#26282c'],['pink','#f58fa8']];
+const HANGER='<path d="M0-3Q9-5 7 4Q5 9 0 10V17M-36 33L0 17L36 33" fill="none" stroke="#e8b56c" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>';
+const LONG='M-16 25Q0 38 16 25L40 33Q51 38 55 60L62 126L43 130L36 74V142H-36V74L-43 130L-62 126L-55 60Q-51 38-40 33Z',SHORT='M-16 25Q0 38 16 25L40 32L62 64L45 77L36 66V142H-36V66L-45 77L-62 64L-40 32Z',SHADE='<path d="M14 30L36 34V142H14Z" fill="#0b2329" opacity=".13"/>';
+const W={
+ tee:`<path class="tint" d="${SHORT}"/>${SHADE}<path d="M-16 25Q0 38 16 25" fill="none" stroke="#0b2329" stroke-opacity=".3" stroke-width="4"/>`,
+ hoodie:`<path class="tint" d="${LONG}"/>${SHADE}<path class="tint" d="M-22 30Q-24 6 0 6T22 30Q12 46 0 48Q-12 46-22 30Z"/><path d="M-13 28Q-12 15 0 15T13 28Q8 38 0 39Q-8 38-13 28Z" fill="#0b2329" opacity=".38"/><path d="M-6 42V66M6 42V62" stroke="#fff6ea" stroke-width="3" stroke-linecap="round"/><path d="M-22 128L-15 102H15L22 128Z" fill="#0b2329" opacity=".16"/>`,
+ knit:`<path class="tint" d="${LONG}"/>${SHADE}<path d="M-36 76H36M-36 90H36" stroke="#fff6ea" stroke-width="6" opacity=".85"/><path d="M-36 135H36M-61 119L-42 123M61 119L42 123" stroke="#0b2329" stroke-opacity=".22" stroke-width="9"/><path d="M-16 25Q0 38 16 25" fill="none" stroke="#0b2329" stroke-opacity=".3" stroke-width="6"/>`,
+ shirt:`<path class="tint" d="${LONG}"/>${SHADE}<path d="M0 34V142" stroke="#0b2329" stroke-opacity=".3" stroke-width="2"/><path d="M-17 23L0 36L-11 49L-24 29ZM17 23L0 36L11 49L24 29Z" fill="#fff6ea"/>${[58,78,98,118].map(y=>`<circle cx="5" cy="${y}" r="2.400" fill="#fff6ea"/>`).join('')}`,
+ jeans:'<path d="M-30 30H30L36 172H8L0 78L-8 172H-36Z" fill="#3f6fa3"/><path d="M12 30H30L36 172H16Z" fill="#315a87"/><path d="M-30 30H30V42H-30Z" fill="#2d5179"/><path d="M-36 160H-8V172H-36ZM8 160H36V172H8Z" fill="#86abd0"/><circle cy="36" r="3" fill="#ffc24d"/>',
+ slacks:'<path d="M-29 30H29L38 176H7L0 80L-7 176H-38Z" fill="#d9a878"/><path d="M12 30H29L38 176H17Z" fill="#c08d5d"/><path d="M-29 30H29V41H-29Z" fill="#a87649"/><path d="M-18 46L-23 172M18 46L23 172" stroke="#a87649" stroke-width="2"/>',
+ joggers:'<path d="M-31 30H31L34 150Q34 172 24 172H12L0 82L-12 172H-24Q-34 172-34 150Z" fill="#8d979c"/><path d="M13 30H31L34 150Q34 172 24 172H15Z" fill="#778187"/><path d="M-31 30H31V43H-31Z" fill="#667076"/><path d="M-4 40V62M5 40V58" stroke="#fff6ea" stroke-width="3" stroke-linecap="round"/><path d="M-28 162H-12V172H-26ZM12 162H28L26 172H12Z" fill="#667076"/>'};
+const shoe=(x,c,t)=>`<g transform="translate(${x} 404)"><path d="${t==='boot'?'M0 0V-44H24V-20Q46-18 48 0Z':t==='slip'?'M0 0Q0-10 12-10H20Q46-26 54 0Z':'M0 0V-24Q9-16 18-25L36-12Q53-9 54 0Z'}" fill="${c}"/>${t==='slip'?'<path d="M20-10Q28-22 42-17Q36-6 24-4Z" fill="#fff6ea"/>':t==='boot'?'<path d="M5-44V-52H19V-44" fill="none" stroke="#0b2329" stroke-width="3"/>':'<path d="M20-20L27-10M27-16L33-7" stroke="#fff6ea" stroke-width="3" stroke-linecap="round"/>'}<path d="M-1 0H${t==='boot'?49:55}V8H-1Z" fill="${t==='boot'?'#0b2329':'#fff6ea'}"/></g>`;
+const BAG='<g transform="translate(326 354)"><path d="M-18 4Q-18-34 0-34T18 4" fill="none" stroke="#e8b56c" stroke-width="5"/><path d="M-32 0H32L28 58H-28Z" fill="#ffc24d"/><path d="M12 0H32L28 58H10Z" fill="#e5a634"/><path d="M0 44C-22 29-9 12 0 23C9 12 22 29 0 44Z" fill="#ff5a3c"/></g>';
+const WEAR=[
+ {vibe:'Comfy and ready to win. Something you can lean over an air hockey table in.',you:'A hoodie or your favourite tee, jeans, and shoes you can walk in.',me:'Jeans and a clean tee, in your colour.',bring:'A bag with room for one bear.',hang:['hoodie','jeans','tee'],shoes:['#ff7d5c','run']},
+ {vibe:'A little bit dressed up. Nice enough for dinner, warm enough for the cinema.',you:'A soft knit or a nice top, good trousers or a skirt, and shoes that survive a long walk.',me:'A proper shirt, ironed for once, in your colour.',bring:'A light jacket. Cinemas are always cold.',hang:['knit','slacks','shirt'],shoes:['#7a4427','boot']},
+ {vibe:'Soft clothes only. If it has a stiff waistband, leave it at home.',you:'Your comfiest hoodie, loose trousers and warm socks.',me:'The same, in your colour. Slippers included.',bring:'Something nicer, in case we go out for dinner.',hang:['hoodie','joggers','hoodie'],shoes:['#f58fa8','slip']}];
+function wardrobe(){const w=WEAR[S.lv],R=$('robe');$('vibe').textContent=w.vibe+' These are only ideas, so wear whatever feels like you.';$('wyou').textContent=w.you;$('wme').textContent=w.me;$('wbring').textContent=w.bring;
+ $('cols').innerHTML=COLS.map(([n,c],i)=>`<button id="col${i}" data-c="${i}" style="--c:${c}" aria-label="${n}" aria-pressed="${S.col===i}"></button>`).join('');
+ $('colsay').textContent=S.col===null?'':`Then I'm wearing ${COLS[S.col][0]} too.`;R.style.setProperty('--g',COLS[S.col??0][1]);
+ if(R.dataset.l==S.lv&&R.dataset.l!=='')return;R.dataset.l=S.lv;
+ const door=(x,c)=>`<g class="door ${c}"><rect x="${x}" y="34" width="190" height="392" fill="#c98238"/><rect x="${x+20}" y="56" width="150" height="160" rx="4" fill="#b5722e"/><rect x="${x+20}" y="236" width="150" height="168" rx="4" fill="#b5722e"/><circle cx="${c==='l'?x+176:x+14}" cy="230" r="7" fill="#ffe9d2"/></g>`;
+ R.innerHTML=`<path d="M18 12H422V34H18Z" fill="#a5652a"/><path d="M18 12H422V19H18Z" fill="#c98238"/><path d="M46 426H78V456H46ZM362 426H394V456H362Z" fill="#7a4427"/><rect x="28" y="34" width="384" height="396" fill="#8a4f20"/><rect x="40" y="44" width="360" height="372" fill="#15424c"/><path d="M40 44H400V62H40Z" fill="#0f343d"/><path d="M40 84H400" stroke="#e8b56c" stroke-width="7"/><path d="M40 412H400V420H40Z" fill="#a5652a"/>
+ ${w.hang.map((g,i)=>`<g transform="translate(${[116,220,324][i]} 88)"><g class="hang" style="animation-delay:${1.3+i*.14}s">${HANGER}${W[g]}</g></g>`).join('')}
+ <g fill="#ffe9d2" font-family="DM Serif Display,Georgia,serif" font-style="italic" font-size="21" text-anchor="middle"><text x="116" y="262">yours</text><text x="324" y="262">mine</text></g>
+ ${shoe(76,w.shoes[0],w.shoes[1])}${shoe(146,w.shoes[0],w.shoes[1])}${BAG}${door(30,'l')}${door(220,'r')}`}
 /* prizes, each drawn about 0,0 and roughly 44 wide */
 const PRIZES=[
  ['One bear, won for you','a bear','<circle cx="-14" cy="-18" r="7" fill="#e07f68"/><circle cx="14" cy="-18" r="7" fill="#e07f68"/><circle r="21" fill="#ff9f8a"/><ellipse cy="7" rx="9" ry="7" fill="#ffd3c2"/><circle cx="-7" cy="-4" r="2.600" fill="#0b2329"/><circle cx="7" cy="-4" r="2.600" fill="#0b2329"/><path d="M-4 7Q0 11 4 7" stroke="#0b2329" stroke-width="2.200" fill="none" stroke-linecap="round"/>'],
@@ -257,18 +303,20 @@ const icon=i=>`<svg viewBox="-28 -28 56 56" aria-hidden="true">${PRIZES[i][2]}</
 /* a name can come from the link: add ?to=Name to the address */
 const to=(new URLSearchParams(location.search).get('to')||'Zafirah').trim().slice(0,20);
 if(to){$('hi').textContent=`For ${to}`;document.title=`For ${to}`}
-if(!LEVELS[S.lv])S.lv=0;if(!Array.isArray(S.opt))S.opt=[null,null,null];if(S.food!=null)S.opt[0]=S.food;delete S.food;
-const reply=()=>({yes:`Yes, I'm in for Friday 22 January, 11 am! ${LEVELS[S.lv].reply}.${S.opt[S.lv]===null?'':' '+LEVELS[S.lv].opt[2][S.opt[S.lv]]}${S.won===null?'':` You owe me ${PRIZES[S.won][1]}, fair and square.`}`,
+if(!S.chosen||!LEVELS[S.lv]){S.lv=null;S.chosen=false}if(!COLS[S.col])S.col=null;if(!Array.isArray(S.opt))S.opt=[null,null,null];if(S.food!=null)S.opt[0]=S.food;delete S.food;
+const reply=()=>({yes:`Yes, I'm in for Friday 22 January, 11 am! ${S.lv===null?'You pick the level.':`${LEVELS[S.lv].reply}.${S.opt[S.lv]===null?'':' '+LEVELS[S.lv].opt[2][S.opt[S.lv]]}${S.col===null?'':` I'm wearing ${COLS[S.col][0]}, so match me.`}`}${S.won===null?'':` You owe me ${PRIZES[S.won][1]}, fair and square.`}`,
  change:"I'd like to, but could we pick a different day or time?",no:"Thanks for asking, but I can't make this one."})[S.ans];
 const HEAD={yes:["It's <em>a date</em>",'One last thing: send your reply so I know.'],change:['We can <em>move it</em>','Send this and we can find a time that suits you.'],no:['No worries <em>at all</em>','Thanks for reading this far.']};
 function draw(){
- const L=LEVELS[S.lv];
+ const L=LEVELS[S.lv];$('attire').hidden=$('plan').hidden=!L;
  document.querySelectorAll('.card').forEach((c,i)=>{c.setAttribute('aria-pressed',i===S.lv);c.querySelector('.pick').textContent=i===S.lv?'Picked':'Pick this one'});
+ if(L){
  $('pname').innerHTML=`${L.level}: <em>${L.name}</em>`;$('plede').textContent=L.lede;$('art').setAttribute('viewBox',L.box||'0 0 200 200');
  if($('art').dataset.l!=S.lv){$('art').dataset.l=S.lv;$('art').innerHTML=L.big||L.art}
  document.querySelectorAll('#route li:not(#line)').forEach(l=>l.remove());
  $('route').insertAdjacentHTML('beforeend',L.stops.map(([t,h,p])=>`<li><time>${t}</time>`+(h?`<h3>${h}</h3><p>${p}</p>`:`<h3>${L.opt[0]}</h3><div class="chips" role="group" aria-label="${L.opt[0]}">${L.opt[1].map((o,i)=>`<button id="opt${i}" data-o="${i}" aria-pressed="${S.opt[S.lv]===i}">${o}</button>`).join('')}</div>`)+'</li>').join(''));
- $('first').textContent=L.first;$('lvl').textContent=`${L.level}. `;
+ wardrobe()}
+ $('first').textContent=L?L.first:'and we pick the level together';$('lvl').textContent=L?`${L.level}. `:'';
  const a=HEAD[S.ans];$('q').innerHTML=a?a[0]:'So, <em>are you in?</em>';$('sub').textContent=a?a[1]:'Any answer is fine.';
  $('ask').hidden=!!a;$('ticket').hidden=!a;$('when').hidden=$('cal').hidden=S.ans!=='yes';$('words').textContent=reply()||'';$('send').textContent='Send this reply';
  const n=Math.round((new Date(2027,0,22)-new Date().setHours(0,0,0,0))/864e5);$('days').textContent=n>1?`. ${n} days to go`:n===1?'. Tomorrow!':n===0?'. Today!':'';
@@ -314,18 +362,19 @@ const io=new IntersectionObserver(e=>{const v=e[0].isIntersecting;if(v&&!seen&&!
 if(S.won!==null){const w=S.won;win(w);put(w,-90,-90)}
 $('yes').onclick=()=>answer('yes');$('change').onclick=()=>answer('change');$('no').onclick=()=>answer('no');$('undo').onclick=()=>{answer(null);$('yes').focus({preventScroll:true})};
 $('rail').innerHTML=LEVELS.map((p,i)=>`<button class="card" id="lv${i}" style="--c:${p.c}"><svg viewBox="0 0 200 200" aria-hidden="true">${p.art}</svg><div class="lv"><h3>${p.level}</h3><span>${[0,1,2].map(h=>`<svg viewBox="0 0 24 22"><path d="M12 20C-6 9 5-3 12 5C19-3 30 9 12 20Z" fill="${h<=i?K:'none'}" stroke="${K}" stroke-width="2"/></svg>`).join('')}</span></div><b>${p.name}</b><p>${p.why}</p><span class="pick"></span></button>`).join('');
-LEVELS.forEach((_,i)=>$('lv'+i).onclick=()=>{S.lv=i;setCal();draw();frame()});
+LEVELS.forEach((_,i)=>$('lv'+i).onclick=()=>{S.lv=i;S.chosen=true;$('robe').dataset.l='';setCal();draw();frame();$('attire').scrollIntoView()});
+$('cols').onclick=e=>{const c=e.target.dataset.c;if(c===undefined)return;S.col=S.col===+c?null:+c;draw();$('col'+c).focus({preventScroll:true})};
 $('route').onclick=e=>{const o=e.target.dataset.o;if(o===undefined)return;S.opt[S.lv]=S.opt[S.lv]===+o?null:+o;draw();frame();$('opt'+o).focus({preventScroll:true})};
 $('send').onclick=async()=>{const text=reply();
  if(navigator.share)try{await navigator.share({text});return}catch(e){if(e.name==='AbortError')return}
  try{await navigator.clipboard.writeText(text);$('send').textContent='Copied. Paste it to me'}catch{getSelection().selectAllChildren($('words'));$('send').textContent='Selected. Copy and send it'}};
-const setCal=()=>$('cal').href='data:text/calendar;charset=utf-8,'+encodeURIComponent(['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//Friday//EN','BEGIN:VEVENT','UID:friday-22-january-2027','DTSTAMP:20270101T000000Z','DTSTART:20270122T110000','DTEND:20270122T223000','SUMMARY:Our Friday','DESCRIPTION:'+LEVELS[S.lv].stops.map(([t,h])=>`${t} ${h||LEVELS[S.lv].opt[0].split(',')[0]}`).join('\\n'),'END:VEVENT','END:VCALENDAR',''].join('\r\n'));
+const setCal=()=>$('cal').href='data:text/calendar;charset=utf-8,'+encodeURIComponent(['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//Friday//EN','BEGIN:VEVENT','UID:friday-22-january-2027','DTSTAMP:20270101T000000Z','DTSTART:20270122T110000','DTEND:20270122T223000','SUMMARY:Our Friday','DESCRIPTION:'+(LEVELS[S.lv]?.stops||[['11:00 am','Level to be decided']]).map(([t,h])=>`${t} ${h||LEVELS[S.lv].opt[0].split(',')[0]}`).join('\\n'),'END:VEVENT','END:VCALENDAR',''].join('\r\n'));
 let busy=false;
 function frame(){busy=false;const H=innerHeight,r=$('tonight').getBoundingClientRect();
  if(still)scene(.06);else if(r.bottom>0)scene(clamp(-r.top/(r.height-H)));
  const e=$('route').getBoundingClientRect();$('line').style.transform=`scaleY(${still?1:clamp((H*.62-e.top)/(e.height-60))})`;
  document.querySelectorAll('#route li:not(#line)').forEach(l=>l.classList.toggle('hit',still||l.getBoundingClientRect().top<H*.62));
- const g=$('play').getBoundingClientRect();$('jump').classList.toggle('off',(g.top<H*.6&&g.bottom>H*.6)||$('answer').getBoundingClientRect().top<H*.7)}
+ const g=$('play').getBoundingClientRect();const w=$('attire').getBoundingClientRect();$('jump').classList.toggle('off',(w.top<H*.6&&w.bottom>H*.6)||(g.top<H*.6&&g.bottom>H*.6)||$('answer').getBoundingClientRect().top<H*.7)}
 const tick=()=>{if(!busy){busy=true;requestAnimationFrame(frame)}};
 const lights=()=>{bulbs();$('lights').innerHTML=$('bulbs').innerHTML;$('lights').querySelectorAll('.lt').forEach(c=>c.style.fill='#ffdc94')};
 $('hill').innerHTML=`<path d="${$('far').getAttribute('d')}" fill="#15424c"/><path d="${$('near').getAttribute('d')}" fill="#0a2029"/>${$('wins').innerHTML}`;

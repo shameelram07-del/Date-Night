@@ -63,7 +63,18 @@ section,footer{padding:clamp(56px,8vw,104px) max(5vw,18px)}
 #refl{position:absolute;top:64%;left:0;width:100%;height:13%;opacity:0}
 @media(min-width:900px){#set{left:71%;height:min(66%,620px);width:1210px}#sun,.glint{left:47%}#stars{mask-image:linear-gradient(90deg,transparent 46%,#000 58%)}}
 @media(max-width:899px){#moon{top:40%;left:74%}#sun{top:39%}#stars{mask-image:linear-gradient(#000 16%,transparent 22% 58%,#000 66%)}}
-.claw{animation:claw 5s ease-in-out infinite}@keyframes claw{0%,100%{transform:translate(-26px,-8px)}35%{transform:translate(0,-8px)}50%,58%{transform:translate(0,8px)}75%{transform:translate(26px,-8px)}}
+/* claw game */
+#play{background:#ffc24d;color:var(--ink);color-scheme:light}
+#play .two{align-items:center}
+#machine{display:block;width:100%;max-width:440px;max-height:72vh;margin:0 auto;touch-action:manipulation}
+#drop{display:block;margin-top:24px}#drop:disabled{opacity:.55;transform:none}
+#say{min-height:3.1em;margin-top:18px;font-size:19px;font-weight:700;max-width:30ch}
+#result{min-height:128px}.top b,.top span{white-space:nowrap}
+.note{display:flex;align-items:center;gap:16px;background:var(--cream);border-radius:22px;padding:14px 20px 14px 12px;margin-top:18px;max-width:430px;animation:land .7s cubic-bezier(.3,1.5,.5,1) both}
+.note svg{width:74px;height:74px;flex:none}.note b{font:400 25px/1.1 var(--serif)}.note small{display:block;font-size:14px}
+.lamp{animation:lamp 1.2s steps(1) infinite}@keyframes lamp{50%{fill:#ffc24d}}
+#won{display:flex;align-items:center;gap:10px;margin-top:12px;font-weight:700}#won svg{width:44px;height:44px;flex:none}
+.steam{stroke-dasharray:34 60;animation:steam 3s linear infinite}@keyframes steam{from{stroke-dashoffset:94}to{stroke-dashoffset:0}}
 /* plan */
 #plan{background:var(--apricot);color:var(--ink);color-scheme:light}
 .two{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(28px,6vw,88px);align-items:center}
@@ -138,14 +149,18 @@ section,footer{padding:clamp(56px,8vw,104px) max(5vw,18px)}
    <ellipse cx="450" cy="247" rx="34" ry="7" fill="#12343c"/>
    <g id="gls"></g>
   </svg>
-  <div class="top"><b>An invitation</b><span id="clock">11:00 am</span></div>
+  <div class="top"><b id="hi">An invitation</b><span id="clock">11:00 am</span></div>
   <div class="cap" id="c1"><h1><span class="w" style="--k:1"><span>Spend</span></span> <span class="w" style="--k:2"><span>a Friday</span></span> <em><span class="w" style="--k:4"><span>with me?</span></span></em></h1><p>Friday 22 January, from 11 in the morning. I have a plan.</p></div>
   <div class="cap" id="c2"><h2>Games, a walk, <em>something warm.</em></h2><p>You pick dinner. I owe you a hot chocolate if I lose.</p></div>
   <div class="cap" id="c3"><h2>Home by <em>half past ten.</em></h2><p>Or earlier. We stop whenever you like.</p></div>
  </div>
 </section>
 
-<section id="plan"><div class="in two"><div><h2>Here's <em>the plan</em></h2><p class="lede">Easy, and with plenty of room to change our minds. If it rains, we skip the walk and stay somewhere warm.</p><svg id="art" viewBox="24 6 152 190" aria-hidden="true"></svg></div>
+<section id="play"><div class="in two"><div><h2>First, <em>win a prize</em></h2><p class="lede">Practice for Timezone. Whatever you win, I have to honour it on the day.</p>
+ <button class="big" id="drop">Drop the claw</button><div id="result" aria-live="polite"><p id="say">Tap when the claw is over the one you want.</p></div></div>
+ <svg id="machine" viewBox="0 0 360 430" role="img" aria-label="A claw machine with a bear, a hot chocolate, sushi, a heart and a star"></svg></div></section>
+
+<section id="plan"><div class="in two"><div><h2>Here's <em>the plan</em></h2><p class="lede">Easy, and with plenty of room to change our minds. If it rains, we skip the walk and stay somewhere warm.</p><svg id="art" viewBox="6 0 180 196" aria-hidden="true"></svg></div>
  <ol id="route"><li id="line" role="presentation"></li>
  <li><time>11:00 am</time><h3>Timezone</h3><p>One card between us. Loser of the last game buys the hot chocolates.</p></li>
  <li><time>1:30 pm</time><h3>Hot chocolate and a walk</h3><p>We get them to go and take the slow way round.</p></li>
@@ -154,7 +169,7 @@ section,footer{padding:clamp(56px,8vw,104px) max(5vw,18px)}
 
 <section id="answer"><svg id="lights" aria-hidden="true"></svg><svg class="land" id="hill" viewBox="0 0 1000 200" preserveAspectRatio="none" aria-hidden="true"></svg><div class="in"><h2 id="q">So, <em>are you in?</em></h2><p class="lede" id="sub">Any answer is fine.</p>
  <div id="ask"><button class="big" id="yes">Yes, I'm in</button><button class="soft" id="change">Yes, but a different day or time</button><button class="soft" id="no">Not this time</button></div>
- <div class="ticket" id="ticket" hidden><div id="when"><h3>Friday 22 January</h3><p>11:00 am, starting at Timezone</p><hr></div><p id="words"></p>
+ <div class="ticket" id="ticket" hidden><div id="when"><h3>Friday 22 January</h3><p>11:00 am, starting at Timezone<span id="days"></span></p><div id="won"></div><hr></div><p id="words"></p>
  <div class="row"><button id="send">Send this reply</button><a id="cal" download="friday-22-january.ics">Add to calendar</a><button id="undo">Change answer</button></div></div></div><div id="hearts" aria-hidden="true"></div></section>
 </main>
 <a id="jump" href="#answer">Skip to your answer</a>
@@ -163,7 +178,7 @@ section,footer{padding:clamp(56px,8vw,104px) max(5vw,18px)}
 const $=i=>document.getElementById(i),still=matchMedia('(prefers-reduced-motion:reduce)').matches;
 const clamp=(x,a=0,b=1)=>Math.min(b,Math.max(a,x)),ramp=(p,a,b)=>clamp((p-a)/(b-a)),K='#0b2329';
 const t12=m=>{const h=Math.floor(m/60);return `${h%12||12}:${String(m%60).padStart(2,'0')} ${h<12?'am':'pm'}`};
-$('art').innerHTML=`<path d="M44 14H156Q164 14 164 22V190H36V22Q36 14 44 14Z" fill="#ff5a3c"/><path d="M140 14H156Q164 14 164 22V190H140Z" fill="#cf3b22"/><rect x="48" y="40" width="104" height="92" rx="6" fill="#15424c"/><rect x="52" y="20" width="96" height="14" rx="7" fill="#fff6e4"/>${[62,80,100,120,138].map((x,i)=>`<circle cx="${x}" cy="27" r="3.500" fill="${i%2?'#ff5a3c':'#0b2329'}"/>`).join('')}<circle cx="68" cy="118" r="14" fill="#9ad3c0"/><circle cx="128" cy="119" r="13" fill="#ffc24d"/><circle cx="86" cy="104" r="6" fill="#ff9f8a"/><circle cx="110" cy="104" r="6" fill="#ff9f8a"/><circle cx="98" cy="117" r="16" fill="#ff9f8a"/><circle cx="93" cy="114" r="2" fill="${K}"/><circle cx="103" cy="114" r="2" fill="${K}"/><path d="M94 121Q98 125 102 121" stroke="${K}" stroke-width="2" fill="none" stroke-linecap="round"/><g class="claw"><path d="M98 40V66" stroke="#fff6e4" stroke-width="4"/><path d="M98 64L84 76L90 88M98 64L112 76L106 88M98 64V80" fill="none" stroke="#fff6e4" stroke-width="4.500" stroke-linecap="round" stroke-linejoin="round"/></g><path d="M54 46H74L60 92H54Z" fill="#fff" opacity=".14"/><path d="M30 138H170V154H30Z" fill="#fff6e4"/><path d="M66 140V126" stroke="${K}" stroke-width="5"/><circle cx="66" cy="125" r="7" fill="#9ad3c0"/><ellipse cx="116" cy="143" rx="10" ry="4" fill="#ff5a3c"/><rect x="58" y="164" width="44" height="26" rx="4" fill="#15424c"/>`;
+$('art').innerHTML=`<g fill="none" stroke="#fff6ea" stroke-width="7" stroke-linecap="round"><path class="steam" d="M78 70Q64 50 78 34T78 4"/><path class="steam" style="animation-delay:-1.4s" d="M112 70Q98 50 112 34T112 4"/></g><ellipse cx="96" cy="180" rx="84" ry="13" fill="#fff6ea"/><path d="M146 106Q184 102 177 130Q170 152 136 148" fill="none" stroke="#ff5a3c" stroke-width="12"/><path d="M40 92H152Q152 174 110 176H82Q40 174 40 92Z" fill="#ff5a3c"/><path d="M122 92H152Q152 174 110 176H100Q126 162 122 92Z" fill="#cf3b22"/><ellipse cx="96" cy="92" rx="56" ry="13" fill="#fff1dd"/><ellipse cx="96" cy="93" rx="48" ry="9" fill="#6d3a22"/><rect x="70" y="80" width="21" height="15" rx="5" fill="#fff6ea" transform="rotate(-9 80 88)"/><rect x="97" y="82" width="20" height="14" rx="5" fill="#ffd3c2" transform="rotate(8 107 89)"/>`;
 /* fixed drawings */
 const hx=i=>{const v=Math.sin(i*12.9898+4)*43758.5453;return (v-Math.floor(v))*984+8};
 $('refl').innerHTML=Array.from({length:30},(_,i)=>`<rect x="${hx(i)}" y="2" width="2.6" height="${24+i*23%60}" fill="#ffd06b" opacity="${.14+i%3*.1}"/>`).join('');
@@ -186,7 +201,7 @@ function scene(p){
  $('wins').style.opacity=ramp(p,.36,.55);$('glow').style.opacity=ramp(p,.28,.6);
  const b=ramp(p,.1,1)*52;$('cand').style.transform=`translateY(${246*(b/96)}px) scaleY(${1-b/96})`;$('wick').style.transform=`translateY(${b}px)`;
  $('w1').setAttribute('y',142+ramp(p,.15,.9)*40);$('w2').setAttribute('y',142+ramp(p,.25,1)*32);
- const L=document.querySelectorAll('.lt');L.forEach((c,i)=>c.style.fill=p>.2+.2*i/L.length?'#ffdc94':'#c98f6d');
+ const L=document.querySelectorAll('#bulbs .lt');L.forEach((c,i)=>c.style.fill=p>.2+.2*i/L.length?'#ffdc94':'#c98f6d');
  const mo=ramp(p,.58,.9);$('moon').style.opacity=ramp(p,.58,.7);$('moon').style.transform=`translateY(${(1-mo)*26}svh)`;
  $('refl').style.opacity=ramp(p,.45,.7);$('boat').style.transform=`translateX(${-8+p*108}vw)`;
  const a=1-ramp(p,.14,.24),m=Math.min(ramp(p,.36,.44),1-ramp(p,.58,.66)),z=ramp(p,.74,.83);
@@ -194,19 +209,68 @@ function scene(p){
  $('stage').classList.toggle('dark',p>.3);$('clock').textContent='Fri 22 Jan, '+t12(Math.round(hour(p)/5)*5);
 }
 
-let S={food:null,ans:null};
+let S={food:null,ans:null,won:null};
 try{Object.assign(S,JSON.parse(localStorage.getItem('friday-22')||'{}'))}catch{}
+/* prizes, each drawn about 0,0 and roughly 44 wide */
+const PRIZES=[
+ ['One bear, won for you at Timezone','a bear','<circle cx="-14" cy="-18" r="7" fill="#e07f68"/><circle cx="14" cy="-18" r="7" fill="#e07f68"/><circle r="21" fill="#ff9f8a"/><ellipse cy="7" rx="9" ry="7" fill="#ffd3c2"/><circle cx="-7" cy="-4" r="2.600" fill="#0b2329"/><circle cx="7" cy="-4" r="2.600" fill="#0b2329"/><path d="M-4 7Q0 11 4 7" stroke="#0b2329" stroke-width="2.200" fill="none" stroke-linecap="round"/>'],
+ ['One hot chocolate, even if you lose','a hot chocolate','<path d="M15-6Q27-7 25 3Q23 11 13 10" fill="none" stroke="#9ad3c0" stroke-width="5"/><path d="M-18-12H17Q17 19 4 20H-5Q-18 19-18-12Z" fill="#9ad3c0"/><ellipse cy="-12" rx="17.500" ry="5" fill="#6d3a22"/><rect x="-9" y="-18" width="9" height="7" rx="2" fill="#fff6ea"/><rect x="1" y="-17" width="8" height="6" rx="2" fill="#ffd3c2"/>'],
+ ['The last piece at dinner','the last piece','<rect x="-21" y="2" width="42" height="17" rx="8" fill="#fff6ea"/><path d="M-23 3Q-20-15 0-15T23 3Q12 9 0 7T-23 3Z" fill="#ff7d5c"/><path d="M-13-10L-8 5M-1-14L4 6M11-12L15 4" stroke="#ffd3c2" stroke-width="2.600" stroke-linecap="round"/><rect x="-5" y="-15" width="10" height="35" rx="2" fill="#0f3b45"/>'],
+ ['One honest compliment, on demand','a compliment','<path d="M0 20C-34-2-14-27 0-10C14-27 34-2 0 20Z" fill="#ff5a3c"/><path d="M-14-7Q-13-14-7-13" stroke="#ffd3c2" stroke-width="3.500" fill="none" stroke-linecap="round"/>'],
+ ['You pick the music all the way home','control of the music','<path d="M0-22L6-8L22-7L10 4L14 20L0 11L-14 20L-10 4L-22-7L-6-8Z" fill="#ffc24d" stroke="#ffc24d" stroke-width="3" stroke-linejoin="round"/><circle cx="-5" cy="0" r="2.200" fill="#0b2329"/><circle cx="5" cy="0" r="2.200" fill="#0b2329"/>']];
+const icon=i=>`<svg viewBox="-28 -28 56 56" aria-hidden="true">${PRIZES[i][2]}</svg>`;
+/* a name can come from the link: add ?to=Name to the address */
+const to=(new URLSearchParams(location.search).get('to')||'').trim().slice(0,20);
+if(to){$('hi').textContent=`For ${to}`;document.title=`For ${to}`}
 const FOOD=['A kebab','Sushi'];
-const reply=()=>({yes:`Yes, I'm in! Friday 22 January, 11 am at Timezone.${S.food===null?' You can pick dinner.':` ${FOOD[S.food]} for dinner, please.`}`,
+const reply=()=>({yes:`Yes, I'm in! Friday 22 January, 11 am at Timezone.${S.food===null?' You can pick dinner.':` ${FOOD[S.food]} for dinner, please.`}${S.won===null?'':` You owe me ${PRIZES[S.won][1]}, fair and square.`}`,
  change:"I'd like to, but could we pick a different day or time?",no:"Thanks for asking, but I can't make this one."})[S.ans];
 const HEAD={yes:["It's <em>a date</em>",'One last thing: send your reply so I know.'],change:['We can <em>move it</em>','Send this and we can find a time that suits you.'],no:['No worries <em>at all</em>','Thanks for reading this far.']};
 function draw(){
  [0,1].forEach(i=>$('food'+i).setAttribute('aria-pressed',S.food===i));
  const a=HEAD[S.ans];$('q').innerHTML=a?a[0]:'So, <em>are you in?</em>';$('sub').textContent=a?a[1]:'Any answer is fine.';
  $('ask').hidden=!!a;$('ticket').hidden=!a;$('when').hidden=$('cal').hidden=S.ans!=='yes';$('words').textContent=reply()||'';$('send').textContent='Send this reply';
+ const n=Math.round((new Date(2027,0,22)-new Date().setHours(0,0,0,0))/864e5);$('days').textContent=n>1?`. ${n} days to go`:n===1?'. Tomorrow!':n===0?'. Today!':'';
+ $('won').innerHTML=S.won===null?'':icon(S.won)+PRIZES[S.won][0];$('won').hidden=S.won===null;
  if(S.ans==='yes')$('ticket').style.setProperty('--cut',$('when').querySelector('hr').offsetTop-12+'px');else $('ticket').style.setProperty('--cut','calc(50% - 13px)');
  try{localStorage.setItem('friday-22',JSON.stringify(S))}catch{}}
 const answer=a=>{S.ans=a;draw();$('hearts').innerHTML=a==='yes'?Array.from({length:22},(_,i)=>`<svg viewBox="0 0 24 22" style="left:${(i*37)%97}%;animation-duration:${2.6+i%5*.5}s;animation-delay:${i*.07}s"><path d="M12 20C-6 9 5-3 12 5C19-3 30 9 12 20Z" fill="${['#ff5a3c','#ffc48f','#ffe9d2'][i%3]}"/></svg>`).join(''):'';if(a)$('send').focus({preventScroll:true})};
+if(!PRIZES[S.won])S.won=null;
+
+/* the game: sweep, drop, grab, carry to the chute */
+const AT=[132,172,212,252,292],FLOOR=262;
+$('machine').innerHTML=`<path d="M34 22Q34 8 48 8H312Q326 8 326 22V416H34Z" fill="#ff5a3c"/><path d="M300 8H312Q326 8 326 22V416H300Z" fill="#cf3b22"/><rect x="62" y="20" width="236" height="28" rx="14" fill="#fff6ea"/>${[0,1,2,3,4,5,6].map(i=>`<circle class="lamp" style="animation-delay:${i%2*.6}s" cx="${84+i*32}" cy="34" r="6" fill="#ff5a3c"/>`).join('')}
+<clipPath id="gc"><rect x="52" y="62" width="256" height="226" rx="10"/></clipPath><rect x="52" y="62" width="256" height="226" rx="10" fill="#15424c"/>
+<g clip-path="url(#gc)"><path d="M52 76H308" stroke="#0b2329" stroke-width="7"/><path d="M52 282H308V288H52Z" fill="#0b2329"/>
+<g id="pz">${PRIZES.map((p,i)=>`<g id="p${i}">${p[2]}</g>`).join('')}</g>
+<path d="M52 226H104V288H52Z" fill="#0f343d"/><path d="M104 226V288" stroke="#9fd0dc" stroke-width="4"/>
+<g id="cable"><path id="wire" stroke="#fff6ea" stroke-width="4"/><g id="head"><rect x="-13" y="-6" width="26" height="12" rx="5" fill="#fff6ea"/><path id="aL" d="M-7 4L-21 18L-15 34" fill="none" stroke="#fff6ea" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/><path id="aR" d="M7 4L21 18L15 34" fill="none" stroke="#fff6ea" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/></g></g>
+<path d="M66 62H120L84 288H52V120Z" fill="#fff" opacity=".07"/></g>
+<path d="M22 300H338V332H22Z" fill="#fff6ea"/><path d="M300 300H338V332H300Z" fill="#eebd98"/><path d="M150 314V292" stroke="#0b2329" stroke-width="7" stroke-linecap="round"/><circle cx="150" cy="288" r="11" fill="#9ad3c0"/><g id="tap" style="cursor:pointer"><ellipse cx="226" cy="316" rx="24" ry="10" fill="#cf3b22"/><ellipse cx="226" cy="312" rx="24" ry="10" fill="#ff5a3c"/></g>
+<rect x="52" y="348" width="92" height="54" rx="8" fill="#0b2329"/><path d="M58 354H138V372H58Z" fill="#15424c"/><path d="M28 416H332" stroke="#0b2329" stroke-width="8" stroke-linecap="round"/>`;
+let G={ph:'sweep',t:0,x:200,y:100,got:null,miss:0},seen=false,last=0;
+const ease=t=>t*t*(3-2*t),put=(i,x,y,a=0)=>$('p'+i).setAttribute('transform',`translate(${x} ${y}) rotate(${a})`);
+function paint(){const o=G.ph==='sweep'||G.ph==='down'?0:G.got===null?8:10;$('wire').setAttribute('d',`M${G.x} 76V${G.y}`);$('head').setAttribute('transform',`translate(${G.x} ${G.y})`);
+ $('aL').setAttribute('transform',`rotate(${-o} -7 4)`);$('aR').setAttribute('transform',`rotate(${o} 7 4)`);
+ if(G.got!==null&&G.ph!=='fall')put(G.got,G.x,G.y+30,Math.sin(G.t*9)*4)}
+const home=()=>AT.forEach((x,i)=>put(i,x,FLOOR,[-5,4,-3,5,-6][i]));
+const say=t=>{$('result').innerHTML='<p id="say"></p>';$('say').textContent=t};
+function win(i){S.won=i;draw();$('result').innerHTML=`<div class="note">${icon(i)}<div><small>You won</small><b>${PRIZES[i][0]}</b></div></div>`;$('drop').textContent='Swap it for another';$('drop').disabled=false}
+function near(){let b=0;AT.forEach((x,i)=>{if(Math.abs(x-G.x)<Math.abs(AT[b]-G.x))b=i});return Math.abs(AT[b]-G.x)<(G.miss?99:15)?b:null}
+function step(dt){G.t+=dt;const P=G.ph,k=d=>ease(clamp(G.t/d)),next=(ph)=>{G.ph=ph;G.t=0};
+ if(P==='sweep'){G.sw=(G.sw||0)+dt;G.x=212+Math.sin(G.sw*1.25)*88;G.y=100}
+ else if(P==='down'){if(G.aim!=null)G.x+=(AT[G.aim]-G.x)*Math.min(1,dt*8);G.y=100+k(.9)*(FLOOR-30-100);if(G.t>1){G.got=G.aim;next('up')}}
+ else if(P==='up'){G.y=FLOOR-30-k(1)*(FLOOR-130);if(G.t>1.05){if(G.got===null){G.miss++;say('So close. Next one is a sure thing.');$('drop').disabled=false;G.sw=Math.asin(clamp((G.x-212)/88,-1,1))/1.25;next('sweep')}else{G.from=G.x;next('carry')}}}
+ else if(P==='carry'){G.x=G.from+(78-G.from)*k(1.3);if(G.t>1.4)next('fall')}
+ else if(P==='fall'){put(G.got,78,130+Math.min(G.t/.55,1)**2*190,G.t*160);if(G.t>.6){const i=G.got;G.got=null;G.sw=-1.2;next('sweep');win(i)}}
+ paint()}
+function play(){if(G.ph!=='sweep')return;home();
+ if(still){const i=S.won===null?0:(S.won+1)%5;put(i,-90,-90);win(i);return}
+ G.aim=near();G.ph='down';G.t=0;$('drop').disabled=true;say('Come on...')}
+$('drop').onclick=play;$('tap').onclick=play;home();paint();
+const loop=t=>{if(!seen)return;step(Math.min(.05,(t-last)/1000));last=t;requestAnimationFrame(loop)};
+const io=new IntersectionObserver(e=>{const v=e[0].isIntersecting;if(v&&!seen&&!still){seen=true;last=performance.now();requestAnimationFrame(loop)}else if(!v)seen=false});io.observe($('machine'));
+if(S.won!==null){const w=S.won;win(w);put(w,-90,-90)}
 $('yes').onclick=()=>answer('yes');$('change').onclick=()=>answer('change');$('no').onclick=()=>answer('no');$('undo').onclick=()=>{answer(null);$('yes').focus({preventScroll:true})};
 [0,1].forEach(i=>$('food'+i).onclick=()=>{S.food=S.food===i?null:i;draw()});
 $('send').onclick=async()=>{const text=reply();
@@ -218,7 +282,7 @@ function frame(){busy=false;const H=innerHeight,r=$('tonight').getBoundingClient
  if(still)scene(.06);else if(r.bottom>0)scene(clamp(-r.top/(r.height-H)));
  const e=$('route').getBoundingClientRect();$('line').style.transform=`scaleY(${still?1:clamp((H*.62-e.top)/(e.height-60))})`;
  document.querySelectorAll('#route li:not(#line)').forEach(l=>l.classList.toggle('hit',still||l.getBoundingClientRect().top<H*.62));
- $('jump').classList.toggle('off',$('answer').getBoundingClientRect().top<H*.7)}
+ const g=$('play').getBoundingClientRect();$('jump').classList.toggle('off',(g.top<H*.6&&g.bottom>H*.6)||$('answer').getBoundingClientRect().top<H*.7)}
 const tick=()=>{if(!busy){busy=true;requestAnimationFrame(frame)}};
 const lights=()=>{bulbs();$('lights').innerHTML=$('bulbs').innerHTML;$('lights').querySelectorAll('.lt').forEach(c=>c.style.fill='#ffdc94')};
 $('hill').innerHTML=`<path d="${$('far').getAttribute('d')}" fill="#15424c"/><path d="${$('near').getAttribute('d')}" fill="#0a2029"/>${$('wins').innerHTML}`;

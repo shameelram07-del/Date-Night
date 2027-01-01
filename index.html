@@ -208,7 +208,7 @@ section,footer{padding:clamp(56px,8vw,104px) max(5vw,18px)}
 <section id="plan" hidden><div class="in two"><div><h2 id="pname"></h2><p class="lede" id="plede"></p><svg id="art" viewBox="6 0 180 196" aria-hidden="true"></svg></div>
  <ol id="route"><li id="line" role="presentation"></li></ol></div></section>
 
-<section id="answer"><svg id="lights" aria-hidden="true"></svg><svg class="land" id="hill" viewBox="0 0 1000 200" preserveAspectRatio="none" aria-hidden="true"></svg><div class="in"><h2 id="q">So, <em>are you in?</em></h2><p class="lede" id="sub">Three years in, and I'm still asking.</p>
+<section id="answer"><svg id="lights" aria-hidden="true"></svg><svg class="land" id="hill" viewBox="0 0 1000 200" preserveAspectRatio="none" aria-hidden="true"></svg><div class="in"><h2 id="q">So, <em>are you in?</em></h2><p class="lede" id="sub">I already know what I'm hoping for.</p>
  <div id="ask"><button class="big" id="yes">Yes, I'm in</button><button class="soft" id="change">Yes, but a different day or time</button><button class="soft" id="no">Not this time</button></div>
  <div class="ticket" id="ticket" hidden><div id="when"><h3>Friday 22 January</h3><p><b id="lvl"></b>11:00 am, <span id="first"></span><span id="days"></span></p><div id="won"></div><hr></div><p id="words"></p>
  <div class="row"><button id="send">Send this reply</button><a id="cal" download="friday-22-january.ics">Add to calendar</a><button id="undo">Change answer</button></div></div></div><div id="hearts" aria-hidden="true"></div></section>
@@ -265,7 +265,7 @@ const LEVELS=[
   opt:['The movie, and who picks it',['You pick','Surprise me'],["I'm picking the movie.",'Surprise me with the movie.']],
   stops:[['11:00 am',0],['1:15 pm','A long walk','One-line reviews first, then the shops and a coffee.'],['6:00 pm','Dinner',"I'll book it, so we walk straight in."],['9:45 pm','Train back home','Together, as far as we both go.'],['10:30 pm','Home by now',"That's the latest. Earlier is fine too."]]},
  {level:'Advanced',name:'A nice hotel room and no rush',c:'#9fd0dc',why:'Good food, a film and nowhere to be. Just us.',first:'starting at the hotel',reply:'Advanced, please',
-  lede:"Three years in, we've earned a day with nowhere to be. And if you'd rather do one of the others on the day, we will.",
+  lede:"We've earned a day with nowhere to be. And if you'd rather do one of the others on the day, we will.",
   art:`<path d="M34 190V34Q34 26 42 26H158Q166 26 166 34V190Z" fill="#15424c"/><path d="M138 26H158Q166 26 166 34V190H138Z" fill="#0f343d"/><path d="M28 24H172V36H28Z" fill="#ff5a3c"/><path d="M72 6H128V24H72Z" fill="#fff6e4"/><text x="100" y="20" text-anchor="middle" font-family="DM Sans,sans-serif" font-weight="700" font-size="14" letter-spacing="1" fill="${K}">HOTEL</text>${[0,1,2].flatMap(y=>[0,1,2].map(x=>`<rect class="${(x+y)%2?'win':''}" style="animation-delay:-${x+y*1.3}s" x="${50+x*36}" y="${48+y*34}" width="24" height="24" rx="3" fill="${(x*2+y)%4===1?'#2f6a76':'#ffd06b'}"/>`)).join('')}<path d="M92 60Q88 52 82 60Z" fill="none"/><path d="M62 156H138L146 166H54Z" fill="#ff5a3c"/><rect x="82" y="166" width="36" height="24" fill="#ffd98f"/><path d="M100 166V190" stroke="#15424c" stroke-width="3"/><path d="M20 190H180" stroke="${K}" stroke-width="5" stroke-linecap="round"/><path d="M48 190V176M152 190V176" stroke="${K}" stroke-width="4"/><circle cx="48" cy="170" r="10" fill="#5fbf96"/><circle cx="152" cy="170" r="10" fill="#5fbf96"/>`,
   opt:['Food, and how we do it',['Order in','Go out'],["Let's order in.","Let's go out for food."]],
   stops:[['11:00 am','Check in','Snacks, a speaker and the good pillows.'],['6:00 pm',0],['7:15 pm','Chill','A film, or just talking.'],['10:30 pm','Head home',"That's the latest. We leave whenever you want to."]]}];
@@ -325,7 +325,7 @@ function draw(){
  $('route').insertAdjacentHTML('beforeend',L.stops.map(([t,h,p])=>`<li><time>${t}</time>`+(h?`<h3>${h}</h3><p>${p}</p>`:`<h3>${L.opt[0]}</h3><div class="chips" role="group" aria-label="${L.opt[0]}">${L.opt[1].map((o,i)=>`<button id="opt${i}" data-o="${i}" aria-pressed="${S.opt[S.lv]===i}">${o}</button>`).join('')}</div>`)+'</li>').join(''));
  wardrobe()}
  $('first').textContent=L?L.first:'and we pick the level together';$('lvl').textContent=L?`${L.level}. `:'';
- const a=HEAD[S.ans];$('q').innerHTML=a?a[0]:'So, <em>are you in?</em>';$('sub').textContent=a?a[1]:"Three years in, and I'm still asking.";
+ const a=HEAD[S.ans];$('q').innerHTML=a?a[0]:'So, <em>are you in?</em>';$('sub').textContent=a?a[1]:"I already know what I'm hoping for.";
  $('ask').hidden=!!a;$('ticket').hidden=!a;$('when').hidden=$('cal').hidden=S.ans!=='yes';$('words').textContent=reply()||'';$('send').textContent='Send this reply';
  const n=Math.round((new Date(2027,0,22)-new Date().setHours(0,0,0,0))/864e5);$('days').textContent=n>1?`. ${n} days to go`:n===1?'. Tomorrow!':n===0?'. Today!':'';
  $('won').innerHTML=S.won===null?'':icon(S.won)+PRIZES[S.won][0];$('won').hidden=S.won===null;
